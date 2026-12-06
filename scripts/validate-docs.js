@@ -24,13 +24,13 @@ const parse = ({ name, path: filename, lang }) => {
 
   const sectionIds = [...html.matchAll(/<section class="section" id="([^"]+)"/g)]
     .map((m) => m[1]);
-  assert.equal(sectionIds.length, 51, name + ": expected the complete 51-topic bilingual reference");
+  assert.equal(sectionIds.length, 52, name + ": expected the complete 52-topic bilingual reference");
   for (const topic of [
     "module-advanced", "owunit-assertions", "text-utils", "numbers-time",
     "ui-input", "runtime-spi", "web-production", "native-details",
     "owler-workflow", "project-cookbook", "flow", "night",
     "native-objects", "native-ffi", "native-system", "owler-download",
-    "owcord", "ecosystem-compatibility"
+    "owcord", "ecosystem-compatibility", "owler-live-testing"
   ]) {
     assert.ok(sectionIds.includes(topic), name + ": missing expanded chapter #" + topic);
   }
@@ -62,6 +62,11 @@ const parse = ({ name, path: filename, lang }) => {
   assert.ok(download.includes('href="https://github.com/OW-Programing-Language/OWler-IDE/releases"'), name + ": missing canonical release page");
   assert.ok(html.includes("c771589f9bb24926d79e20f7e6c709359d984eb1"), name + ": missing compiler reference");
   assert.ok(html.includes("Run All Tests") && html.includes("Run File Tests"), name + ": missing OWUnit workflow");
+
+  const live = html.match(/<section class="section" id="owler-live-testing"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.ok(live.includes("900 ms") && live.includes("ow test tests/") && live.includes("Live Testing"), name + ": missing continuous testing workflow");
+  assert.ok(live.includes('href="#owler-download"'), name + ": missing Live Testing download navigation");
+  assert.ok(assets.every(m => m[1] === "v0.3.0"), name + ": expected verified v0.3.0 installers");
 
   const refs = [...html.matchAll(/href="(?!https?:|#|mailto:)([^"]+)"/g)]
     .map((m) => m[1].split("#")[0]);
