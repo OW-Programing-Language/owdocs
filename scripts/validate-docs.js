@@ -24,11 +24,13 @@ const parse = ({ name, path: filename, lang }) => {
 
   const sectionIds = [...html.matchAll(/<section class="section" id="([^"]+)"/g)]
     .map((m) => m[1]);
-  assert.equal(sectionIds.length, 45, name + ": expected the complete 45-topic bilingual reference");
+  assert.equal(sectionIds.length, 51, name + ": expected the complete 51-topic bilingual reference");
   for (const topic of [
     "module-advanced", "owunit-assertions", "text-utils", "numbers-time",
     "ui-input", "runtime-spi", "web-production", "native-details",
-    "owler-workflow", "project-cookbook", "flow", "night"
+    "owler-workflow", "project-cookbook", "flow", "night",
+    "native-objects", "native-ffi", "native-system", "owler-download",
+    "owcord", "ecosystem-compatibility"
   ]) {
     assert.ok(sectionIds.includes(topic), name + ": missing expanded chapter #" + topic);
   }
@@ -50,6 +52,17 @@ const parse = ({ name, path: filename, lang }) => {
   assert.ok(!html.includes('href="downloads/OwIDE.jar"'),
     name + ": stale download link");
 
+  const download = html.match(/<section class="section" id="owler-download"[\s\S]*?<\/section>/)?.[0] || "";
+  const assets = [...download.matchAll(/href="https:\/\/github\.com\/OW-Programing-Language\/OWler-IDE\/releases\/download\/([^/]+)\/([^"]+)"/g)];
+  assert.equal(assets.length, 4, name + ": expected four direct installer links");
+  assert.equal(new Set(assets.map(m => m[1])).size, 1, name + ": mixed installer versions");
+  for (const ext of [".exe", ".msi", ".dmg", ".deb"]) {
+    assert.ok(assets.some(m => m[2].endsWith(ext)), name + ": missing installer " + ext);
+  }
+  assert.ok(download.includes('href="https://github.com/OW-Programing-Language/OWler-IDE/releases"'), name + ": missing canonical release page");
+  assert.ok(html.includes("c771589f9bb24926d79e20f7e6c709359d984eb1"), name + ": missing compiler reference");
+  assert.ok(html.includes("Run All Tests") && html.includes("Run File Tests"), name + ": missing OWUnit workflow");
+
   const refs = [...html.matchAll(/href="(?!https?:|#|mailto:)([^"]+)"/g)]
     .map((m) => m[1].split("#")[0]);
   for (const ref of refs) {
@@ -61,6 +74,8 @@ const parse = ({ name, path: filename, lang }) => {
 const en = parse(languages[0]);
 const fr = parse(languages[1]);
 assert.deepEqual(fr, en, "EN/FR topics and ordering must match");
+const downloads = filename => [...read(filename).matchAll(/href="(https:\/\/github\.com\/OW-Programing-Language\/OWler-IDE\/releases\/download\/[^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(downloads("fr.html"), downloads("index.html"), "EN/FR direct downloads must match");
 assert.doesNotMatch(read("index.html"), /No arrays, dicts, or objects yet/i,
   "Old documentation is still present");
 console.log("Docs validated: " + en.length + " bilingual topics, links, anchors and assets.");
