@@ -9,7 +9,7 @@ The site has a searchable, mobile-friendly, **static English/French reference**.
 It covers current features from `ow-lang/main`: typed YAML syntax, OOP,
 collections, imports, modules and functors, source dependencies, OWUnit and
 exceptions, file/model storage, HTTP/desktop interfaces, packaging and the
-experimental LLVM native backend. Its 51 bilingual sections also cover
+experimental LLVM native backend. Its 52 bilingual sections also cover
 advanced module calculus, detailed text/math/timing APIs, OWUnit assertions,
 UI text inputs, the RuntimeExtension SPI, deployment safety, native ABI
 constraints, flOW, Night, OWler IDE workflows and example-led recipes. The new native reference covers @Native objects, ARC, FFI, POSIX system services, OWCord/OWChristmas and the compiler compatibility suite.
@@ -18,12 +18,16 @@ constraints, flOW, Night, OWler IDE workflows and example-led recipes. The new n
 
 The bilingual site includes verified direct links for Windows x64 (EXE/MSI), macOS Apple Silicon (DMG), and Debian/Ubuntu x86-64 (DEB). The canonical [OWler IDE releases page](https://github.com/OW-Programing-Language/OWler-IDE/releases) lists newer builds. Update both pages together when a complete new release is published; do not link predicted filenames before assets exist.
 
+## Live Testing
+
+The new bilingual `owler-live-testing` chapter explains the opt-in continuous OWUnit workflow from OWler PR #10: checked auto-save of `.ow` files, a 900 ms debounce, pass/fail gutter indicators and stale-result handling. Published v0.3.0 installers are linked; check the release build for Live Testing availability.
+
 ## Site structure
 
 | File | Purpose |
 |---|---|
-| `index.html` | English guide (51 sections) |
-| `fr.html` | French guide (the same 51 sections and anchor IDs) |
+| `index.html` | English guide (52 sections) |
+| `fr.html` | French guide (the same 52 sections and anchor IDs) |
 | `style.css` | Responsive layout and code formatting |
 | `docs.js` | Search, mobile navigation and copy-to-clipboard buttons |
 | `server.js` | Dependency-free Node.js static host, serving `/owdocs/` |
@@ -84,7 +88,7 @@ node scripts/validate-docs.js
 node --test scripts/server.test.js
 ```
 
-Both pages must have matching 51-section IDs and navigation targets. Never claim
+Both pages must have matching 52-section IDs and navigation targets. Never claim
 interpreter-only features work in native LLVM: describe the compiled subset
 and link the relevant guide in `ow-lang/docs/`.
 
