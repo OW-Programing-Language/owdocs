@@ -66,7 +66,14 @@ const parse = ({ name, path: filename, lang }) => {
   const live = html.match(/<section class="section" id="owler-live-testing"[\s\S]*?<\/section>/)?.[0] || "";
   assert.ok(live.includes("900 ms") && live.includes("ow test tests/") && live.includes("Live Testing"), name + ": missing continuous testing workflow");
   assert.ok(live.includes('href="#owler-download"'), name + ": missing Live Testing download navigation");
-  assert.ok(assets.every(m => m[1] === "v0.3.0"), name + ": expected verified v0.3.0 installers");
+  assert.ok(assets.every(m => m[1] === "v0.4.0"), name + ": expected verified v0.4.0 installers");
+  assert.deepEqual(assets.map(m => m[2]), [
+    "Owler.IDE_0.4.0_x64-setup.exe",
+    "Owler.IDE_0.4.0_x64_en-US.msi",
+    "Owler.IDE_0.4.0_aarch64.dmg",
+    "Owler.IDE_0.4.0_amd64.deb",
+  ], name + ": installer names must match the published assets");
+  assert.ok(live.includes('href="https://github.com/OW-Programing-Language/OWler-IDE/releases/tag/v0.4.0"'), name + ": missing stable Live Testing release link");
 
   const refs = [...html.matchAll(/href="(?!https?:|#|mailto:)([^"]+)"/g)]
     .map((m) => m[1].split("#")[0]);

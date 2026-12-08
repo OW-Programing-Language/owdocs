@@ -20,7 +20,7 @@ The bilingual site includes verified direct links for Windows x64 (EXE/MSI), mac
 
 ## Live Testing
 
-The new bilingual `owler-live-testing` chapter explains the opt-in continuous OWUnit workflow from OWler PR #10: checked auto-save of `.ow` files, a 900 ms debounce, pass/fail gutter indicators and stale-result handling. Published v0.3.0 installers are linked; check the release build for Live Testing availability.
+The new bilingual `owler-live-testing` chapter explains the opt-in continuous OWUnit workflow from OWler PR #10: checked auto-save of `.ow` files, a 900 ms debounce, pass/fail gutter indicators and stale-result handling. [OWler IDE v0.4.0](https://github.com/OW-Programing-Language/OWler-IDE/releases/tag/v0.4.0) is the stable release that includes Live Testing.
 
 ## Site structure
 
